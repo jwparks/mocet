@@ -36,7 +36,7 @@ def get_motion_params(motion_params_fname, source='fmriprep', large_motion_param
         motion_params = fmriprep_confounds[motion_param_labels]
         motion_params = np.nan_to_num(motion_params)
         if use_mm_deg and not large_motion_params:
-            motion_params[3:] = np.rad2deg(motion_params[3:])
+            motion_params[:, 3:] = np.rad2deg(motion_params[:, 3:])
         motion_params = np.nan_to_num(motion_params)
         motion_params = motion_params - motion_params[0, :]
         motion_params = np.vstack([motion_params, motion_params[-1, :]])
